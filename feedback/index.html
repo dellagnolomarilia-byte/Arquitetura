@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Seu feedback do projeto · L’atelier di Lila</title>
+<meta property="og:title" content="Seu feedback do projeto"><meta property="og:description" content="Conte o que você gostou e o que mudaria em cada ambiente."><meta property="og:image" content="https://dellagnolomarilia-byte.github.io/Arquitetura/feedback/capa.png">
+<style>
+@font-face{font-family:G;src:url(garamond.woff2);font-display:swap}
+@font-face{font-family:L;src:url(lato.woff2);font-display:swap}@font-face{font-family:L;font-weight:700;src:url(lato-b.woff2);font-display:swap}
+/* proporção áurea: espaços 8·13·21·34·55·89 e letras 16·26·42 */
+:root{--v:#54333E;--o:#E6DDD8;--a:#EEE7DE;--c:#F6F2EC;--r:#8B606D;--t:#3A2A30;--m:#75636A;--l:#E0D6CC;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--c);color:var(--t);font:16px/1.618 L,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--r);outline-offset:3px}h1,h2,h3,p{margin:0}
+h1,h2{font-family:G,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance}h1{font-size:42px}h2{font-size:42px;color:var(--v)}
+.tela{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.lado{background:var(--v);color:var(--o);display:flex;align-items:center;justify-content:space-between;padding:13px 21px}
+.lado img{height:42px;width:auto;display:block}.lado p{font-size:14px;letter-spacing:.06em}
+.capa .lado{flex-direction:column;justify-content:center;height:38.2vh;width:100%}.capa .lado img{height:auto;width:38.2%;max-width:260px}.capa .lado p{display:none}
+.corpo{width:100%;max-width:610px;margin:0 auto;padding:34px 21px 110px;display:flex;flex-direction:column;gap:21px}
+.capa .corpo,.fim .corpo{padding-bottom:34px}
+.sub{color:var(--m)}.olho{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--r);font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.olho svg{width:21px;height:21px}
+.bt{min-height:55px;border-radius:55px;padding:0 34px;background:var(--v);color:var(--c);font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.bt.vz{background:none;color:var(--v);box-shadow:inset 0 0 0 1.5px var(--r)}.bt:disabled{opacity:.45;cursor:default}
+.cx{background:#fff;border:1px solid var(--l);border-radius:21px;padding:21px;display:flex;flex-direction:column}
+.cx h3{font:400 26px/1.2 G,Georgia,serif;color:var(--v);margin-bottom:8px}
+.it{padding:13px 0;border-top:1px solid var(--a)}.it:first-child{border-top:0;padding-top:0}.it .li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px}
+.it .nm{display:flex;align-items:center;gap:13px;flex:1 1 130px;font-weight:700}.it .nm svg{width:26px;height:26px;color:var(--r)}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 230px}
+.op button{min-height:44px;border-radius:44px;border:1.5px solid var(--l);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 13px;font-size:15px;color:var(--v)}
+.op svg{width:18px;height:18px}.op button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:var(--c)}.op .g[aria-pressed=true] svg{fill:currentColor}
+.op .x[aria-pressed=true]{background:var(--o);border-color:var(--v);color:var(--v);font-weight:700}
+label{display:block;font-weight:700;margin-bottom:8px}label small{font-weight:400;color:var(--m);font-size:14px}
+textarea,input{display:block;width:100%;border:1px solid var(--l);background:var(--c);border-radius:13px;padding:13px;font-size:16px;line-height:1.5}textarea{min-height:89px;resize:vertical}.it textarea{margin-top:13px;min-height:76px}
+textarea:focus,input:focus{outline:0;border-color:var(--r);box-shadow:0 0 0 1px var(--r)}.cx .mais{border-top:1px solid var(--a);padding-top:13px}
+.pref{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.pref button{min-height:55px;border-radius:13px;border:1.5px solid var(--l);background:#fff;color:var(--v)}.pref button[aria-pressed=true]{background:var(--v);color:var(--c);border-color:var(--v)}
+.pe{position:fixed;left:0;right:0;bottom:0;background:var(--c);border-top:1px solid var(--l);padding:13px 21px calc(13px + env(safe-area-inset-bottom))}.pe>div{max-width:568px;margin:0 auto;display:grid;grid-template-columns:1fr 1.618fr;gap:13px}.pe .bt{padding:0 13px}
+.er{color:#8C2F2A;font-weight:700}.er:empty{display:none}.pv{background:var(--a);border-radius:13px;padding:13px;font-size:14px}
+@media(min-width:900px){.tela{grid-template-rows:none;grid-template-columns:38.2fr 61.8fr}.lado,.capa .lado{position:sticky;top:0;height:100vh;flex-direction:column;justify-content:center;gap:34px;padding:34px}.lado img,.capa .lado img{height:auto;width:38.2%}.corpo{padding-top:89px}.capa .corpo,.fim .corpo{justify-content:center;padding-top:34px}.pe{left:38.2%}}
+</style></head><body><main id="m"></main>
+<noscript>Ative o JavaScript para responder.</noscript>
+<script>
+"use strict";
+const DESTINO="df10a855256266116b18b54893fac5be",m=document.getElementById("m");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const I={cores:'<path d="M12 3a9 9 0 1 0 0 18c1.6 0 2-1 1.6-2.2-.5-1.5.4-2.8 2-2.8H18a3 3 0 0 0 3-3.2C20.6 7 16.8 3 12 3z"/><path d="M7.5 12h.01M9.5 7.8h.01M14.5 7.8h.01"/>',
+mat:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>',tex:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12L12 4M4 19L19 4M9 20L20 9M16 20l4-4"/>',est:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
+dis:'<path d="M3 3h18v18H3zM3 11h7M14 11h7M10 3v4M12 21v-6"/>',cir:'<circle cx="5" cy="19" r="2"/><path d="M7 19h8a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h9"/><path d="M15.5.5L18.5 3l-3 2.5" transform="translate(0 0)"/>',mov:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 11a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v7H3zM6 18v2M18 18v2"/>',
+co:'<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/>',la:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>'};
+const ic=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';
+const MOOD=[["Cores","cores"],["Materiais","mat"],["Texturas","tex"],["Estilo","est"]],LAY=[["Distribuição","dis"],["Circulação","cir"],["Móveis","mov"]];
+const de64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))),para64=s=>{let b="";new TextEncoder().encode(s).forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
+let P=null;try{const d=JSON.parse(de64(location.hash.slice(1)));
+ if(/^LILA[A-Z0-9]{7}$/.test(d.c)&&Array.isArray(d.a))P={c:d.c,p:String(d.p||"").slice(0,80),w:String(d.w||"").replace(/\D/g,"").slice(0,15),t:!!d.t,a:d.a.slice(0,30).map(x=>({n:String(x[0]||"").slice(0,60),l:Math.max(0,Math.min(9,x[1]|0)),m:!!x[2]})).filter(x=>x.n&&(x.l||x.m))}}catch(e){}
+if(P&&!P.a.length)P=null;
+const novo=()=>({g:[],x:{},t:""}),KEY=P&&"lila-fb-"+P.c+(P.t?"-t":"");
+let R=null,E=0,enviando=false,erro="",reserva=false;
+if(P){R={nome:"",o:"",a:P.a.map(a=>({m:novo(),l:Array.from({length:a.l},novo),p:0})),ok:false};
+ try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.r&&s.b===JSON.stringify(P.a)){R=s.r;E=s.e|0}}catch(e){}}
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify({b:JSON.stringify(P.a),r:R,e:E}))}catch(e){}};
+/* etapas: capa → moodboard e layout de cada ambiente → fim */
+const ET=P?[{k:"capa"},...P.a.flatMap((a,i)=>[a.m?{k:"m",i}:0,a.l?{k:"l",i}:0].filter(Boolean)),{k:"nome"}]:[];
+const bloco=(id,r,L)=>L.map(([n,s],j)=>{const g=r.g.includes(n),x=n in r.x;return `<div class="it" role="group" aria-label="${n}"><div class="li"><span class="nm">${ic(s)}${n}</span><span class="op"><button type="button" class="g" data-v="${id}|${n}|g" aria-pressed="${g}">${ic("co")}Gostei</button><button type="button" class="x" data-v="${id}|${n}|x" aria-pressed="${x}">${ic("la")}Mudaria</button></span></div>${x?`<textarea data-x="${id}|${n}" maxlength="600" aria-label="O que você mudaria em ${n.toLowerCase()}?" placeholder="O que você mudaria?">${esc(r.x[n])}</textarea>`:""}</div>`}).join("")+
+ `<div class="mais"><label for="t${id}">O que você mais gostou? <small>(opcional)</small></label><textarea id="t${id}" data-t="${id}" maxlength="600">${esc(r.t)}</textarea></div>`;
+const acha=id=>{const [i,k]=id.split("-");return k==="m"?R.a[i].m:R.a[i].l[+k]};
+const vazio=r=>!r.g.length&&!Object.keys(r.x).length&&!r.t.trim();
+const algo=()=>R.o.trim()||R.a.some(a=>a.p||!vazio(a.m)||a.l.some(l=>!vazio(l)));
+const lado=t=>`<header class="lado"><img src="logo-claro.png" alt="L’atelier di Lila" width="420" height="316"><p>${t||""}</p></header>`;
+function pinta(topo){
+ if(!P){m.innerHTML=`<div class="tela capa">${lado()}<section class="corpo"><h1>Link incompleto</h1><p class="sub">Copie o link inteiro da mensagem que você recebeu e abra de novo.</p></section></div>`;return}
+ if(R.ok){m.innerHTML=`<div class="tela capa fim">${lado()}<section class="corpo"><h1>Obrigada!</h1><p>Seu feedback foi enviado ao ateliê.</p><button class="bt vz" data-a="rever">Mudar minhas respostas</button></section></div>`;if(topo)scrollTo(0,0);return}
+ E=Math.max(0,Math.min(E,ET.length-1));const s=ET[E],a=P.a[s.i],r=R.a[s.i],tot=ET.length-1;let h="";
+ if(s.k==="capa"){m.innerHTML=`<div class="tela capa">${lado()}<section class="corpo"><div><p class="olho">${esc(P.p||"Seu projeto")}</p><h1>O que você achou do projeto?</h1></div><p>Conte o que você gostou e o que mudaria em cada ambiente. Tenha a apresentação por perto para consultar.</p><button class="bt" data-a="vai">Começar</button>${P.t?'<p class="pv">Prévia: nada é enviado.</p>':""}</section></div>`;if(topo)scrollTo(0,0);return}
+ if(s.k==="m")h=`<div><p class="olho">${ic("cores")}Moodboard</p><h2>${esc(a.n)}</h2></div><div class="cx">${bloco(s.i+"-m",r.m,MOOD)}</div>`;
+ if(s.k==="l")h=`<div><p class="olho">${ic("dis")}Layout</p><h2>${esc(a.n)}</h2></div>`+r.l.map((l,k)=>`<div class="cx">${a.l>1?`<h3>Opção ${k+1}</h3>`:""}${bloco(s.i+"-"+k,l,LAY)}</div>`).join("")+(a.l>1?`<div class="cx" role="group" aria-label="Opção preferida"><h3>Qual você prefere?</h3><div class="pref">${r.l.map((_,k)=>`<button type="button" data-p="${k+1}" aria-pressed="${r.p===k+1}">Opção ${k+1}</button>`).join("")}</div></div>`:"");
+ if(s.k==="nome")h=`<div><p class="olho">${esc(P.p||"Seu projeto")}</p><h2>Para terminar</h2></div><div class="cx"><label for="o">Quer dizer mais alguma coisa? <small>(opcional)</small></label><textarea id="o" maxlength="1500">${esc(R.o)}</textarea></div><div class="cx"><label for="n">Seu nome</label><input id="n" maxlength="80" autocomplete="name" autocapitalize="words" value="${esc(R.nome)}"></div>${P.t?'<p class="pv">Prévia: nada é enviado.</p>':""}<p class="er" role="alert">${esc(erro)}</p>${reserva&&P.w?`<a class="bt vz" id="wa" target="_blank" rel="noopener" href="https://wa.me/${P.w}?text=${encodeURIComponent(texto().slice(0,3500))}">Enviar pelo WhatsApp</a>`:""}`;
+ m.innerHTML=`<div class="tela">${lado(E+" de "+tot)}<section class="corpo">${h}</section></div><nav class="pe"><div><button class="bt vz" data-a="volta">Voltar</button>${s.k==="nome"?`<button class="bt" data-a="envia"${enviando?" disabled":""}>${enviando?"Enviando…":"Enviar"}</button>`:'<button class="bt" data-a="vai">Continuar</button>'}</div></nav>`;
+ if(topo)scrollTo(0,0)}
+const linhas=(r,L)=>[r.g.length?"Gostou: "+r.g.join(", "):"",...L.filter(([n])=>n in r.x).map(([n])=>"Mudaria "+n.toLowerCase()+(r.x[n].trim()?": "+r.x[n].trim():"")),r.t.trim()?"Mais gostou: "+r.t.trim():""].filter(Boolean);
+const porAmb=(a,i)=>{const r=R.a[i],o=[];if(a.m){const l=linhas(r.m,MOOD);if(l.length)o.push("MOODBOARD",...l)}r.l.forEach((x,k)=>{const l=linhas(x,LAY);if(l.length)o.push(a.l>1?"LAYOUT, OPÇÃO "+(k+1):"LAYOUT",...l)});if(r.p)o.push("PREFERE A OPÇÃO "+r.p);return o.join("\n")||"Sem comentários"};
+const texto=()=>"Feedback do projeto"+(P.p?" · "+P.p:"")+"\n\n"+P.a.map((a,i)=>a.n+"\n"+porAmb(a,i)).join("\n\n")+(R.o.trim()?"\n\nMais\n"+R.o.trim():"")+(R.nome.trim()?"\n\n"+R.nome.trim():"");
+async function envia(){if(enviando)return;erro="";
+ if(!R.nome.trim())erro="Escreva seu nome para enviar.";else if(!algo())erro="Marque pelo menos um item antes de enviar.";
+ if(erro){pinta();if(!R.nome.trim())document.getElementById("n").focus();return}
+ if(P.t){R.ok=true;pinta(1);R.ok=false;E=0;return}
+ enviando=true;pinta();const nome=R.nome.replace(/\s+/g," ").trim(),b={_subject:"Feedback de "+nome+" · "+P.c,_template:"box",Projeto:P.p||"-",Nome:nome};
+ P.a.forEach((a,i)=>b[(i+1)+" - "+a.n]=porAmb(a,i));if(R.o.trim())b["Mais comentários"]=R.o.trim();
+ b["Código para o app"]="LILAINI "+para64(JSON.stringify({c:P.c,n:nome,o:R.o.trim(),a:P.a.map((a,i)=>({n:a.n,m:a.m?R.a[i].m:0,l:R.a[i].l,p:R.a[i].p}))}))+" LILAFIM";
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),90000),q=await fetch("https://formsubmit.co/ajax/"+DESTINO,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(b)});clearTimeout(t);const j=await q.json().catch(()=>({}));if(!q.ok||String(j.success)!=="true")throw 0;R.ok=true}
+ catch(e){erro="Não consegui enviar. Suas respostas estão guardadas: confira a internet e toque em Enviar de novo.";reserva=true}
+ enviando=false;salva();pinta(R.ok)}
+m.addEventListener("click",e=>{const t=e.target.closest("[data-a],[data-v],[data-p]");if(!t)return;const d=t.dataset;
+ if(d.a==="envia"){envia();return}
+ if(d.a){if(enviando)return;erro="";if(d.a==="vai")E++;else if(d.a==="volta")E--;else if(d.a==="rever"){R.ok=false;E=1}salva();pinta(1);return}
+ if(d.p){const r=R.a[ET[E].i];r.p=r.p===+d.p?0:+d.p;salva();pinta();foco(`[data-p="${d.p}"]`);return}
+ const [id,n,k]=d.v.split("|"),r=acha(id),g=r.g.includes(n);
+ if(k==="g"){if(g)r.g=r.g.filter(z=>z!==n);else{if(n in r.x&&!r.x[n].trim())delete r.x[n];r.g.push(n)}}
+ else if(n in r.x){if(!r.x[n].trim()||confirm("Apagar o que você escreveu aqui?"))delete r.x[n]}else r.x[n]="";
+ salva();pinta();if(k==="x"&&n in r.x)foco(`[data-x="${id}|${n}"]`);else foco(`[data-v="${d.v}"]`)});
+const foco=s=>{const el=m.querySelector(s);if(el)el.focus({preventScroll:el.tagName!=="TEXTAREA"})};
+m.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(d.x){const [id,n]=d.x.split("|");acha(id).x[n]=t.value}else if(d.t)acha(d.t).t=t.value;else if(t.id==="o")R.o=t.value;else if(t.id==="n")R.nome=t.value;salva()});
+addEventListener("hashchange",()=>location.reload());
+pinta();
+</script></body></html>
