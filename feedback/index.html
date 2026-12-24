@@ -48,16 +48,17 @@ mat:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>',tex
 dis:'<path d="M3 3h18v18H3zM3 11h7M14 11h7M10 3v4M12 21v-6"/>',cir:'<circle cx="5" cy="19" r="2"/><path d="M7 19h8a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h9"/><path d="M15.5.5L18.5 3l-3 2.5" transform="translate(0 0)"/>',mov:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 11a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v7H3zM6 18v2M18 18v2"/>',
 co:'<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/>',la:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>'};
 const ic=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';
-const MOOD=[["Cores","cores"],["Materiais","mat"],["Texturas","tex"],["Estilo","est"]],LAY=[["Distribuição","dis"],["Circulação","cir"],["Móveis","mov"]];
+let MOOD=[["Cores","cores"],["Materiais","mat"],["Texturas","tex"],["Estilo","est"]],LAY=[["Distribuição","dis"],["Circulação","cir"],["Móveis","mov"]];
 const de64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))),para64=s=>{let b="";new TextEncoder().encode(s).forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
 let P=null;try{const d=JSON.parse(de64(location.hash.slice(1)));
- if(/^LILA[A-Z0-9]{7}$/.test(d.c)&&Array.isArray(d.a))P={c:d.c,p:String(d.p||"").slice(0,80),w:String(d.w||"").replace(/\D/g,"").slice(0,15),t:!!d.t,a:d.a.slice(0,30).map(x=>({n:String(x[0]||"").slice(0,60),l:Math.max(0,Math.min(9,x[1]|0)),m:!!x[2]})).filter(x=>x.n&&(x.l||x.m))}}catch(e){}
+ if(/^LILA[A-Z0-9]{7}$/.test(d.c)&&Array.isArray(d.a))P={c:d.c,p:String(d.p||"").slice(0,80),i:Array.isArray(d.i)?d.i:null,w:String(d.w||"").replace(/\D/g,"").slice(0,15),t:!!d.t,a:d.a.slice(0,30).map(x=>({n:String(x[0]||"").slice(0,60),l:Math.max(0,Math.min(9,x[1]|0)),m:!!x[2]})).filter(x=>x.n&&(x.l||x.m))}}catch(e){}
+if(P&&P.i){const f=(L,k)=>Array.isArray(P.i[k])?L.filter((_,j)=>P.i[k].includes(j)):L;MOOD=f(MOOD,0);LAY=f(LAY,1);P.a.forEach(a=>{if(!MOOD.length)a.m=false;if(!LAY.length)a.l=0});P.a=P.a.filter(a=>a.m||a.l)}
 if(P&&!P.a.length)P=null;
 const novo=()=>({g:[],x:{},t:""}),KEY=P&&"lila-fb-"+P.c+(P.t?"-t":"");
 let R=null,E=0,enviando=false,erro="",reserva=false;
 if(P){R={nome:"",o:"",a:P.a.map(a=>({m:novo(),l:Array.from({length:a.l},novo),p:0})),ok:false};
- try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.r&&s.b===JSON.stringify(P.a)){R=s.r;E=s.e|0}}catch(e){}}
-const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify({b:JSON.stringify(P.a),r:R,e:E}))}catch(e){}};
+ try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.r&&s.b===JSON.stringify([P.a,P.i])){R=s.r;E=s.e|0}}catch(e){}}
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify({b:JSON.stringify([P.a,P.i]),r:R,e:E}))}catch(e){}};
 /* etapas: capa → moodboard e layout de cada ambiente → fim */
 const ET=P?[{k:"capa"},...P.a.flatMap((a,i)=>[a.m?{k:"m",i}:0,a.l?{k:"l",i}:0].filter(Boolean)),{k:"nome"}]:[];
 const bloco=(id,r,L)=>L.map(([n,s],j)=>{const g=r.g.includes(n),x=n in r.x;return `<div class="it" role="group" aria-label="${n}"><div class="li"><span class="nm">${ic(s)}${n}</span><span class="op"><button type="button" class="g" data-v="${id}|${n}|g" aria-pressed="${g}">${ic("co")}Gostei</button><button type="button" class="x" data-v="${id}|${n}|x" aria-pressed="${x}">${ic("la")}Mudaria</button></span></div>${x?`<textarea data-x="${id}|${n}" maxlength="600" aria-label="O que você mudaria em ${n.toLowerCase()}?" placeholder="O que você mudaria?">${esc(r.x[n])}</textarea>`:""}</div>`}).join("")+
