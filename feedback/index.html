@@ -41,7 +41,7 @@ textarea:focus,input:focus{outline:0;border-color:var(--r);box-shadow:0 0 0 1px 
 <noscript>Ative o JavaScript para responder.</noscript>
 <script>
 "use strict";
-const DESTINO="df10a855256266116b18b54893fac5be",m=document.getElementById("m");
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfurwulSVIWCe2XiXQzg1TLuYSI6YtqdfJD5MNygLTZh596GQ/formResponse",CAMPO="entry.1335670730",m=document.getElementById("m");
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const I={cores:'<path d="M12 3a9 9 0 1 0 0 18c1.6 0 2-1 1.6-2.2-.5-1.5.4-2.8 2-2.8H18a3 3 0 0 0 3-3.2C20.6 7 16.8 3 12 3z"/><path d="M7.5 12h.01M9.5 7.8h.01M14.5 7.8h.01"/>',
 mat:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>',tex:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12L12 4M4 19L19 4M9 20L20 9M16 20l4-4"/>',est:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
@@ -83,10 +83,9 @@ async function envia(){if(enviando)return;erro="";
  if(!R.nome.trim())erro="Escreva seu nome para enviar.";else if(!algo())erro="Marque pelo menos um item antes de enviar.";
  if(erro){pinta();if(!R.nome.trim())document.getElementById("n").focus();return}
  if(P.t){R.ok=true;pinta(1);R.ok=false;E=0;return}
- enviando=true;pinta();const nome=R.nome.replace(/\s+/g," ").trim(),b={_subject:"Feedback de "+nome+" · "+P.c,_template:"box",Projeto:P.p||"-",Nome:nome};
- P.a.forEach((a,i)=>b[(i+1)+" - "+a.n]=porAmb(a,i));if(R.o.trim())b["Mais comentários"]=R.o.trim();
- b["Código para o app"]="LILAINI "+para64(JSON.stringify({c:P.c,n:nome,o:R.o.trim(),a:P.a.map((a,i)=>({n:a.n,m:a.m?R.a[i].m:0,l:R.a[i].l,p:R.a[i].p}))}))+" LILAFIM";
- try{const c=new AbortController(),t=setTimeout(()=>c.abort(),90000),q=await fetch("https://formsubmit.co/ajax/"+DESTINO,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(b)});clearTimeout(t);const j=await q.json().catch(()=>({}));if(!q.ok||String(j.success)!=="true")throw 0;R.ok=true}
+ enviando=true;pinta();const nome=R.nome.replace(/\s+/g," ").trim(),cod="LILAINI "+para64(JSON.stringify({c:P.c,n:nome,o:R.o.trim(),a:P.a.map((a,i)=>({n:a.n,m:a.m?R.a[i].m:0,l:R.a[i].l,p:R.a[i].p}))}))+" LILAFIM";
+ let v=P.c+" || "+texto().replace(/\s*\n+\s*/g," · ")+" || "+cod;if(v.length>45000)v=P.c+" || "+nome+" || "+cod;
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);await fetch(FORM,{method:"POST",mode:"no-cors",signal:c.signal,body:new URLSearchParams({[CAMPO]:v})});clearTimeout(t);R.ok=true}
  catch(e){erro="Não consegui enviar. Suas respostas estão guardadas: confira a internet e toque em Enviar de novo.";reserva=true}
  enviando=false;salva();pinta(R.ok)}
 m.addEventListener("click",e=>{const t=e.target.closest("[data-a],[data-v],[data-p]");if(!t)return;const d=t.dataset;
